@@ -1,0 +1,11 @@
+check,expected,actual,status
+Human verified fields,12,12,Pass
+Receipts received,3,3,Pass
+Receipts inserted,3,3,Pass
+Unaccounted receipts,0,0,Pass
+Expenses before,71,71,Pass
+Expenses after,74,74,Pass
+AI expense total NAD,2350,2350.0,Pass
+January to June expenses NAD unchanged,54500.0,54500.0,Pass
+Foreign key violations,0,0,Pass
+Integrity check,ok,ok,Pass

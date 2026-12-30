@@ -1,0 +1,13 @@
+receipt_ref,field,source_evidence,AI_output,assistant_check,human_review,correction,reviewer,review_date
+REF-101,receipt_ref,REF-101,REF-101,Match,Verified,None,Elina Petrus,24/12/2026
+REF-101,expense_date,03-Jul-26,03/07/2026,Match,Verified,None,Elina Petrus,24/12/2026
+REF-101,category,Local delivery of clothing stock,Transport,Match,Verified,None,Elina Petrus,24/12/2026
+REF-101,amount,N$450.00,450,Match,Verified,None,Elina Petrus,24/12/2026
+REF-102,receipt_ref,REF-102,REF-102,Match,Verified,None,Elina Petrus,24/12/2026
+REF-102,expense_date,05-Jul-26,05/07/2026,Match,Verified,None,Elina Petrus,24/12/2026
+REF-102,category,Electricity for the retail premises,Utilities,Match,Verified,None,Elina Petrus,24/12/2026
+REF-102,amount,"N$1,200.00",1200,Match,Verified,None,Elina Petrus,24/12/2026
+REF-103,receipt_ref,REF-103,REF-103,Match,Verified,None,Elina Petrus,24/12/2026
+REF-103,expense_date,08-Jul-26,08/07/2026,Match,Verified,None,Elina Petrus,24/12/2026
+REF-103,category,Printing promotional flyers,Marketing,Match,Verified,None,Elina Petrus,24/12/2026
+REF-103,amount,N$700.00,700,Match,Verified,None,Elina Petrus,24/12/2026

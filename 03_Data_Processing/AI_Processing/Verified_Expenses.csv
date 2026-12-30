@@ -1,0 +1,4 @@
+receipt_ref,expense_id,expense_date,category,amount
+REF-101,E0073,03/07/2026,Transport,450
+REF-102,E0074,05/07/2026,Utilities,1200
+REF-103,E0075,08/07/2026,Marketing,700

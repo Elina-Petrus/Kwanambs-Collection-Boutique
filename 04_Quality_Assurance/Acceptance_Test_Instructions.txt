@@ -1,0 +1,81 @@
+KWANAMBS COLLECTION BOUTIQUE
+System acceptance testing
+24 December 2026
+
+Purpose
+
+Checking that the prototype can process new sales, identify errors,
+prevent duplicate records, reconcile the batch and produce updated
+reports without affecting the main database.
+
+The test batch
+
+01_Data/Test_Batch/New_Sales.csv contains 12 records. Five are valid,
+two are duplicate entries and five are invalid. One valid entry includes
+a date and payment method that require standardisation.
+
+Running the test
+
+1. Make a fresh copy of 02_Database/Kwanambs_Collection.db. Give it a
+   different filename and open that copy in DB Browser for SQLite.
+   Do not use the main database or the delivered completed test copy.
+
+2. Open the Execute SQL tab and run Batch_Setup.sql from
+   03_Data_Processing/Automation.
+
+3. Run Load_Test_Batch.sql from the same folder. The count should be 12.
+   Select Write Changes to save any pending changes before the next step.
+
+4. Run Automation_Workflow.sql as one complete script.
+
+5. Run each statement in Batch_Reconciliation.sql individually. The
+   first result should show 12 input, 5 accepted, 2 duplicates,
+   5 rejected, 0 unaccounted and 711 sales after processing.
+
+6. Run the statements in 04_Quality_Assurance/Acceptance_Checks.sql
+   individually and compare the results against Acceptance_Test_Results.csv.
+   The accepted invoices should be INV0711 to INV0715. The query for
+   invalid invoices should return 0, and the query for repeated invoice
+   IDs should return no rows. The foreign key check should return no rows
+   and the integrity check should return ok.
+
+7. Run Automation_Workflow.sql again without changing the batch staging
+   table. Run Batch_Reconciliation.sql again. The second result should
+   show 12 input, 0 accepted, 7 duplicates, 5 rejected, 0 unaccounted
+   and 711 sales after processing.
+
+8. Run both statements in 05_BI_Reporting/BI_Reporting_Queries.sql
+   separately on the test database copy and export the results as CSV.
+   The steps in BI_Refresh_Instructions.txt explain how to replace the
+   source values in a COPY of the reporting workbook. Compare against
+   BI_Refresh_Verification.csv. The dashboard should show 711 invoices,
+   N$400,270 revenue, N$267,890 direct costs, N$56,850 operating expenses,
+   N$75,530 operating profit and N$46,205 outstanding. July revenue should
+   be N$2,270 and July operating profit should be negative N$1,590.
+
+9. Save the test copy and the refreshed workbook separately. Preserve
+   the main database and its original reporting workbook.
+
+Evidence
+
+Acceptance_Test_Copy.db is the completed acceptance test database.
+Acceptance_Run_Results.csv contains the summary of the two runs.
+Acceptance_Record_Results.csv contains all 24 record-level decisions.
+Acceptance_Accepted_Sales.csv contains the five migrated invoices.
+Acceptance_Test_Results.csv compares expected and actual results.
+The BI refresh evidence demonstrates the reporting update.
+
+The SQL tests were reproduced successfully using SQLite 3.55.0, both
+with the supplied SQL loader and by loading the exact CSV source rows.
+The reporting exports matched the previously recalculated workbook
+and chart source data. The DB Browser and Microsoft Excel graphical
+steps have not been independently performed on another person's
+computer. This is recorded separately as pending manual verification.
+
+The main database SHA-256 before and after the test was unchanged:
+957007a916e06358f516a445bece5b9ac265334d8739ffd0d2cfc45be71a65cd
+
+Known limitation: the source inventory discrepancy for P002 remains
+unresolved and is documented in Stock_Quality_Exceptions.csv. This
+does not affect the five accepted batch records, but the source owner
+should investigate the historical stock movements.

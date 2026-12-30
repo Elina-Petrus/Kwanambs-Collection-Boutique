@@ -1,0 +1,15 @@
+KWANAMBS COLLECTION BOUTIQUE
+Raw data import using DB Browser for SQLite
+
+1. Create a new empty database for practice. Do not overwrite the supplied database.
+2. Open Execute SQL, open Raw_Staging.sql and execute the entire script.
+3. Select File > Import > Table from CSV file. Choose Retail_Sales.csv. Name the new table sales_import. Select the first row as column names, comma separator and text columns (disable automatic type detection if available). Preserve spaces in field values. Import into the new table, not raw_sales.
+4. Open and execute Load_Sales.sql. It copies the imported records into raw_sales.
+5. Open and execute Load_Operations.sql. The original JSON text is embedded in this script so no external file-reading function is needed. json_each returns one row per array element and json_extract retrieves individual fields. To use a different JSON document, replace the embedded text and double any single quotes inside it.
+6. Execute DROP TABLE sales_import; after checking the sales count. Save changes using Write Changes.
+7. Open Data_Profiling.sql and run the checks individually.
+
+Expected counts: sales 711, suppliers 6, products 30, stock receipts 180, expenses 73. Total 1000.
+Run the loaders only once on empty staging tables. Raw_Staging.sql replaces staging tables, so use a fresh practice database for a full rebuild.
+
+Verification: SQL scripts were executed in SQLite and all five resulting tables matched the supplied database row for row. The graphical CSV import was simulated with text columns; the DB Browser interface itself was not tested here.

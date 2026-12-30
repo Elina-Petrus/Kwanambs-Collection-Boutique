@@ -1,0 +1,48 @@
+KWANAMBS COLLECTION BOUTIQUE
+Reporting findings
+
+The results are based on synthetic records, not real business transactions.
+
+Financial performance
+
+From January to June 2026, total revenue was N$398,000 and operating
+profit was N$77,120, an operating margin of 19.4%. The highest monthly
+revenue was in March (N$72,080), while May had the highest operating
+profit (N$15,640). April had the highest operating expenses (N$14,440)
+and the lowest operating profit among the six complete months
+(N$7,870). The owner should review April's expense records and monitor
+monthly expenses alongside revenue.
+
+The three verified July expenses add N$2,350 to the main database.
+The January to July operating profit is therefore N$74,770 and
+operating margin is 18.8%. July is incomplete, with no sales yet
+recorded in the main database during that partial period. It should not
+be compared with a full month as though all transactions were captured.
+
+Outstanding payments
+
+The unpaid balance on recorded invoices is N$45,320. The owner should
+review the invoice-level priority list and follow up on unpaid amounts.
+The analysis uses total payments recorded against each invoice, not
+separate payment dates, due dates or an ageing schedule. It is not a
+cash flow statement.
+
+Products and inventory
+
+Tops is the leading category by recorded revenue (N$73,140).
+Tops Style 25 (P025) is the highest-revenue product (N$26,000).
+All 30 products have recorded closing stock above their reorder levels.
+However, P002 had negative recorded day-end stock on four January
+transaction dates. The owner should investigate this discrepancy and
+perform physical stock checks before relying on closing balances to
+make purchasing decisions.
+
+Refresh test
+
+On a separate database copy, the valid sales from the acceptance test
+increased revenue to N$400,270, operating profit to N$75,530, the
+outstanding balance to N$46,205 and the number of sales to 711.
+The same batch was run again with no further change. The editable
+dashboard was refreshed using exports from the test copy and calculated
+the same results. The supplied main workbook contains the original
+main-database figures, not acceptance-test sales.
