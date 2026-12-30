@@ -1,9 +1,0 @@
-test_id,control,test_input,expected,actual_sqlite_result,status,disposition
-V01,Uniqueness,Duplicate invoice INV0043,Rejected: UNIQUE constraint failed,UNIQUE constraint failed: sales.sale_id,Pass,Invalid test record excluded; no change to business data
-V02,Required value,NULL sale_date,Rejected: NOT NULL constraint failed,NOT NULL constraint failed: sales.sale_date,Pass,Invalid test record excluded; no change to business data
-V03,Numeric range,quantity = 0,Rejected: CHECK constraint failed,CHECK constraint failed: quantity > 0,Pass,Invalid test record excluded; no change to business data
-V04,Referential integrity,Unknown product P999,Rejected: FOREIGN KEY constraint failed,FOREIGN KEY constraint failed,Pass,Invalid test record excluded; no change to business data
-V05,Payment ceiling,N$200 paid on N$190 invoice,Rejected: CHECK constraint failed,CHECK constraint failed: amount_paid >= 0 AND amount_paid <= quantity * unit_price,Pass,Invalid test record excluded; no change to business data
-V06,Allowed payment methods,Crypto,Rejected: CHECK constraint failed,"CHECK constraint failed: payment_method IN ('Cash', 'Card', 'EFT', 'Unpaid')",Pass,Invalid test record excluded; no change to business data
-V07,Calendar validity,2026-02-30,Rejected: CHECK constraint failed,"CHECK constraint failed: date(sale_date, '+0 days') IS NOT NULL AND date(sale_date, '+0 days') = sale_date",Pass,Invalid test record excluded; no change to business data
-V08,Allowed expense categories,Unknown,Rejected: CHECK constraint failed,"CHECK constraint failed: category IN ('Rent', 'Utilities', 'Transport', 'Marketing', 'Salaries')",Pass,Invalid test record excluded; no change to business data

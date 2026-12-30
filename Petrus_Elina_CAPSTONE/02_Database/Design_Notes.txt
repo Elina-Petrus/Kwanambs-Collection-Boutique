@@ -1,7 +1,0 @@
-Database design and architecture
-
-The five business tables use single-column primary keys and atomic fields. Supplier details are stored separately from products. Sales and receipts retain actual transaction prices, distinct from current product prices. Calculated totals are not stored. Expenses are independent general operating costs. The design assumes one supplier per product, one product per invoice, cumulative payments and constant standard costs. Monetary fields use REAL for simplicity; production financial systems should use integer cents or exact decimals.
-
-Operational storage contains detailed clean transactions. Analytical storage is represented by reusable SQL queries and reporting exports, not a separate warehouse. Cloud object storage could hold raw files, a managed relational database could host clean records, and a hosted BI service could publish reports. No cloud deployment is planned.
-
-SQLite foreign keys must be enabled for each connection before transactions. Schema creation and an orphan insert rejection were tested. The five business tables contain 995 accepted records after migration and verified receipt integration. Raw staging retains the original 1,000 records. The batch acceptance test is kept in a separate database.

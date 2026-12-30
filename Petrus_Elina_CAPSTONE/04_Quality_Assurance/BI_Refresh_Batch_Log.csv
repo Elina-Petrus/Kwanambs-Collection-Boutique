@@ -1,3 +1,0 @@
-run_id,processed_at_utc,input_count,sales_before,sales_after,accepted,duplicates,invalid
-1,2026-12-24 19:30:59,12,706,711,5,2,5
-2,2026-12-24 19:31:00,12,711,711,0,7,5

@@ -1,6 +1,0 @@
-sale_id,sale_date,product_id,quantity,unit_price,amount_paid,payment_method
-INV0711,2026-07-01,P001,2,190.0,380.0,Cash
-INV0712,2026-07-02,P003,1,390.0,195.0,Card
-INV0713,2026-07-03,P005,3,230.0,0.0,Unpaid
-INV0714,2026-07-04,P006,1,110.0,110.0,EFT
-INV0715,2026-07-05,P008,2,350.0,700.0,Card

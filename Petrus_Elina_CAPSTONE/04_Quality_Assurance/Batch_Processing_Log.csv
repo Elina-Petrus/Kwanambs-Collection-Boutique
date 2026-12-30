@@ -1,3 +1,0 @@
-run_id,processed_at,input_count,accepted,duplicates,rejected,unaccounted,sales_before,sales_after,added_sales
-1,2026-12-24 19:03:47,12,5,2,5,0,706,711,5
-2,2026-12-24 19:03:47,12,0,7,5,0,711,711,0

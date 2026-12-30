@@ -1,3 +1,0 @@
-Open the populated database in DB Browser for SQLite. Open Advanced_SQL_Analysis.sql in Execute SQL. Select and run one statement at a time to see each result. Export each result as CSV after new data is loaded. The workbook contains static SQL outputs, not live connections. The queries include all accepted records in the database; the original analysis exports cover January to June 2026.
-
-The main database includes three approved July 2026 expenses. The existing analytical exports still represent the original January to June baseline. Running the analytical queries again against the main database may include July expenses; distinguish the two reporting periods.
