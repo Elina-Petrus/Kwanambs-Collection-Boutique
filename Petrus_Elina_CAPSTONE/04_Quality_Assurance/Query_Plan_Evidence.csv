@@ -1,0 +1,3 @@
+stage,id,parent,auxiliary,detail
+Before,3,0,216,SCAN sales
+After,4,0,164,SEARCH sales USING INDEX idx_sales_date (sale_date>? AND sale_date<?)

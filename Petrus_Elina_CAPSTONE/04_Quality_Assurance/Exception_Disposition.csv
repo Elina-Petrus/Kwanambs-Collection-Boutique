@@ -1,0 +1,32 @@
+stage,source,source_row_or_date,record_id,reason,disposition
+Initial migration,sales,3,INV0342,Invalid quantity,Excluded; retained in raw source. Owner to investigate and resubmit corrected record.
+Initial migration,sales,4,INV0489,Unknown product,Excluded; retained in raw source. Owner to investigate and resubmit corrected record.
+Initial migration,sales,5,INV0060,Missing sale_date,Excluded; retained in raw source. Owner to investigate and resubmit corrected record.
+Initial migration,sales,6,INV0191,Payment exceeds invoice,Excluded; retained in raw source. Owner to investigate and resubmit corrected record.
+Initial migration,sales,701,INV0672,Duplicate ID,Excluded duplicate; first record retained.
+Initial migration,stock_receipts,2,R0002,Unknown product,Excluded; retained in raw source. Owner to investigate and resubmit corrected record.
+Initial migration,expenses,1,E0001,Invalid amount,Excluded; retained in raw source. Owner to investigate and resubmit corrected record.
+Initial migration,expenses,73,E0002,Duplicate ID,Excluded duplicate; first record retained.
+Test run 1,batch_sales,6,INV0715,Duplicate within batch,Excluded from test migration; duplicate prevention confirmed.
+Test run 1,batch_sales,7,INV0043,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 1,batch_sales,8,INV0716,Unknown product,Rejected on test copy; correct source before resubmission.
+Test run 1,batch_sales,9,INV0717,Invalid quantity,Rejected on test copy; correct source before resubmission.
+Test run 1,batch_sales,10,INV0718,Missing sale date,Rejected on test copy; correct source before resubmission.
+Test run 1,batch_sales,11,INV0719,Payment exceeds invoice,Rejected on test copy; correct source before resubmission.
+Test run 1,batch_sales,12,INV0720,Invalid payment method,Rejected on test copy; correct source before resubmission.
+Test run 2,batch_sales,1,INV0711,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 2,batch_sales,2,INV0712,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 2,batch_sales,3,INV0713,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 2,batch_sales,4,INV0714,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 2,batch_sales,5,INV0715,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 2,batch_sales,6,INV0715,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 2,batch_sales,7,INV0043,Duplicate existing invoice,Excluded from test migration; duplicate prevention confirmed.
+Test run 2,batch_sales,8,INV0716,Unknown product,Rejected on test copy; correct source before resubmission.
+Test run 2,batch_sales,9,INV0717,Invalid quantity,Rejected on test copy; correct source before resubmission.
+Test run 2,batch_sales,10,INV0718,Missing sale date,Rejected on test copy; correct source before resubmission.
+Test run 2,batch_sales,11,INV0719,Payment exceeds invoice,Rejected on test copy; correct source before resubmission.
+Test run 2,batch_sales,12,INV0720,Invalid payment method,Rejected on test copy; correct source before resubmission.
+Stock quality check,stock movements,09/01/2026,P002,Negative day-end balance: -2 units,Flagged for source owner review; no invented receipt or sale removed.
+Stock quality check,stock movements,16/01/2026,P002,Negative day-end balance: -5 units,Flagged for source owner review; no invented receipt or sale removed.
+Stock quality check,stock movements,17/01/2026,P002,Negative day-end balance: -8 units,Flagged for source owner review; no invented receipt or sale removed.
+Stock quality check,stock movements,30/01/2026,P002,Negative day-end balance: -10 units,Flagged for source owner review; no invented receipt or sale removed.

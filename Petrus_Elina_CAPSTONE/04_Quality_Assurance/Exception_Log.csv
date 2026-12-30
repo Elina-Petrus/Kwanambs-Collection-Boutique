@@ -1,0 +1,9 @@
+source_table,source_row,record_id,reason
+sales,3,INV0342,Invalid quantity
+sales,4,INV0489,Unknown product
+sales,5,INV0060,Missing sale_date
+sales,6,INV0191,Payment exceeds invoice
+sales,701,INV0672,Duplicate ID
+stock_receipts,2,R0002,Unknown product
+expenses,1,E0001,Invalid amount
+expenses,73,E0002,Duplicate ID

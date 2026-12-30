@@ -1,0 +1,69 @@
+KWANAMBS COLLECTION BOUTIQUE
+Final requirements review
+24 December 2026
+
+The following checklist maps the project to the published assessment
+rubric. It confirms the presence and verification of evidence, not an
+awarded grade. 
+
+1. Business understanding (5)
+   Business problem, users, scope and six measurable requirements.
+   Evidence: Project_Report.pdf, sections 1 and 2.
+
+2. Data and architecture (10)
+   Two distinct source formats, 1,000 synthetic records, profiling
+   findings, original files and updated system architecture.
+   Evidence: 01_Data; Data_Profiling_Results.csv; System_Architecture.pdf;
+   Project_Report.pdf, sections 3 and 4.
+
+3. Database modelling (15)
+   Five business tables, crow's foot ERD, primary and foreign keys,
+   constraints, 3NF explanation and data dictionary. Integrity verified.
+   Evidence: 02_Database; Project_Report.pdf, section 5.
+
+4. Integration and migration (15)
+   Raw staging, source-to-target mapping, standardisation, migration,
+   exclusions and reconciliation. Full rebuild reproduced 992 accepted
+   original records from 1,000 input records.
+   Evidence: 03_Data_Processing; Reconciliation_Results.csv;
+   Exception_Log.csv; Final_Verification_Results.csv; report section 6.
+
+5. Advanced SQL (10)
+   Joins, aggregation, subqueries, CTEs and window functions. All seven
+   analytical query outputs match the original January to June exports.
+   Evidence: Advanced_SQL_Analysis.sql; SQL_Analysis_Results.xlsx;
+   reporting CSV files; Project_Report.pdf, section 7.
+
+6. Automation and AI (15)
+   Reusable SQL batch workflow, count and record-level audit logs,
+   three extracted receipts and 12 fields human-verified with no
+   corrections. All three approved expense records integrated.
+   Evidence: 03_Data_Processing/Automation and AI_Processing;
+   AI_Integration_Reconciliation.csv; report sections 8 and 9.
+
+7. Quality, governance and optimisation (15)
+   Eight constraint validation tests, traceable source and batch
+   exceptions, index execution plans with identical results, and
+   specific governance arrangements distinguishing implemented and
+   proposed controls. P002 discrepancy retained for investigation.
+   Evidence: 04_Quality_Assurance; report sections 10 and 14.
+
+8. BI and decision-support reporting (5)
+   Accurate defined KPIs, two editable linked charts, written insights
+   and reusable SQL refresh process. Main reporting exports and updated
+   batch results reconciled against the workbook evidence.
+   Evidence: 05_BI_Reporting; BI_Refresh_Verification.csv;
+   Project_Report.pdf, sections 11 and 12.
+
+9. Testing and portfolio (10)
+   Twelve-row test batch, first run five valid sales, repeat run zero
+   added, count reconciliation, worked acceptance database, reproducible
+   instructions, 14-page report, one-page case study and dated log.
+   Evidence: Acceptance_Test_Results.csv; Final_Verification_Results.csv;
+   README.txt; 06_Portfolio; Project_Report.pdf, section 13.
+
+Final verification
+
+A complete rebuild was performed from the supplied raw files and SQL scripts using SQLite 3.55.0. The reconstructed main database matched the delivered raw and business tables row for row. All 11 final technical verification checks passed. The delivered main database remained unchanged, and the acceptance-test results were kept separate.
+
+

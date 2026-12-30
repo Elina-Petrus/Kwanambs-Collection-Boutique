@@ -1,0 +1,18 @@
+KWANAMBS COLLECTION BOUTIQUE
+Data Profiling Report
+24 December 2026
+
+Purpose
+Examine the original synthetic source records before transformation.
+
+Method
+The CSV sales register and JSON operational collections were loaded into five SQLite staging tables. The revised import uses a CSV import table and SQL JSON functions. The replacement scripts reproduced all original staging rows in SQLite. Source values are retained as text, with source_row identifying the original row position. The original files were not changed. Data_Profiling.sql was executed against the staging database.
+
+Results
+All 1,000 records were loaded: 711 sales, 6 suppliers, 30 products, 180 stock receipts and 73 expenses. Ten issue occurrences were identified across 16 quality checks. These are not necessarily ten distinct affected records.
+
+Proposed treatment
+Review duplicate sale and expense IDs and retain one verified record per ID. Standardise the non-ISO sale date and payment method. Quarantine missing dates and unknown product references in sales and stock receipts. Reject invalid sale quantities, excessive payments and negative expenses. Preserve source row identifiers and rejection reasons during migration.
+
+Limitations
+The data is synthetic and does not represent actual business or national statistics. Date pattern checks do not establish calendar validity. Numeric casts are preliminary checks and do not establish that every source value is a valid number. Full field validation, stock availability checks and reconciliation remain necessary during integration. No records have been cleaned or migrated at this stage.

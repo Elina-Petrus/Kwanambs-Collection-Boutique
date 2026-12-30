@@ -1,0 +1,27 @@
+KWANAMBS COLLECTION BOUTIQUE
+Repeatable sales batch processing
+
+Scope
+The workflow is for new sales invoices against existing products. Supplier, product, receipt and expense updates are outside this workflow. The original staging tables and initial migration logs must not be cleared or changed. Existing invoices are not updated automatically; conflicting IDs are excluded for review. For duplicates within a batch, the first source row is considered.
+
+Reproducing the test in DB Browser for SQLite
+1. Make a copy of Kwanambs_Collection.db and open the copy. Do not run the test on the main database. The delivered Acceptance_Test_Copy.db contains completed tests, not a fresh starting point.
+2. Under Execute SQL, run Batch_Setup.sql. Save changes if DB Browser shows pending changes.
+3. Run Load_Test_Batch.sql to load the exact records in 01_Data/Test_Batch/New_Sales.csv. The script clears only batch_sales. Check that 12 records are staged and save changes.
+4. Run Automation_Workflow.sql as a complete script. It starts and commits its own transaction. Make sure DB Browser has no pending changes before starting.
+5. Run Batch_Reconciliation.sql, one statement at a time. The first run should have 12 input, 5 accepted, 2 duplicates and 5 rejected. There should be zero unaccounted records and 711 sales.
+6. Without loading or changing the batch, run Automation_Workflow.sql again. Run Batch_Reconciliation.sql again. The second run must have 12 input, 0 accepted, 7 duplicates and 5 rejected. Total sales must remain 711.
+7. Use the BI_Reporting_Queries.sql queries in 05_BI_Reporting to refresh the dashboard. Export the new results and follow BI_Refresh_Instructions.txt. Advanced_SQL_Analysis.sql can also be rerun for the management analysis. The batch test period extends into July 2026.
+
+Loading the next real batch
+1. Back up the database. Keep a copy of each original source batch for traceability.
+2. Run Batch_Setup.sql if this is a new database. Clear batch_sales using DELETE FROM batch_sales; and save changes.
+3. Prepare a CSV with the exact eight column names and order in New_Sales.csv. Give each source row a unique integer number. In DB Browser use File > Import > Table from CSV file. Select batch_sales as the destination, choose first row as column names, comma separator, and confirm append to the existing table. Disable type detection or trimming if offered so raw values are retained. If the interface cannot append, import into a separate table and copy the eight columns into batch_sales using INSERT INTO ... SELECT ..., then check counts.
+4. Run the workflow and reconciliation as above. Export the audit and run log. Keep the source batch with those logs.
+5. Review rejected rows, correct them in a new source batch where authorised and rerun. Do not modify existing production invoices through this workflow.
+
+Error handling
+If any statement fails before COMMIT, stop, run ROLLBACK; if a transaction is still open, and verify counts before retrying. Save any pending DB Browser changes before starting the next run; do not execute COMMIT on a failed transaction. Check unknown products and existing or conflicting invoice IDs with the source owner. Log the outcome.
+
+Evidence
+The scripts were run in SQLite 3.55.0 on a separate database. The first run added 5 sales, the repeat run added none, all 12 records were accounted for per run, and both integrity and foreign-key checks passed. The DB Browser graphical import itself was not tested in this environment. Run timestamps are UTC.

@@ -1,0 +1,6 @@
+Tool: ChatGPT
+Date: 24 December 2026
+
+Extract the receipt reference, expense date and total paid in Namibian dollars from each receipt in Receipt_Source.txt. Classify each expense into exactly one of these existing database categories: Rent, Utilities, Transport, Marketing or Salaries, based on the information provided on the receipt.
+
+Return a JSON array using the fields receipt_ref, expense_date (YYYY-MM-DD), category and amount (numeric). Do not invent missing information. If a field is uncertain, use null and flag it for review. Do not assign internal expense IDs.

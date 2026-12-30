@@ -1,0 +1,22 @@
+check_name,records
+Sales rows,711
+Supplier rows,6
+Product rows,30
+Stock receipt rows,180
+Expense rows,73
+Duplicate sale IDs,1
+Duplicate expense IDs,1
+Duplicate product IDs,0
+Duplicate supplier IDs,0
+Duplicate receipt IDs,0
+Missing sale dates,1
+Non-ISO nonblank sale dates,1
+Nonpositive sale quantities,1
+Unknown sale products,1
+Overpayments on positive sales,1
+Negative payments,0
+Noncanonical payment methods,1
+Nonpositive expenses,1
+Unknown product suppliers,0
+Unknown receipt products,1
+Nonpositive receipt quantities,0

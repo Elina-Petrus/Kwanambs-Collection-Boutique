@@ -1,0 +1,6 @@
+table,source,accepted,duplicates,rejected
+suppliers,6,6,0,0
+products,30,30,0,0
+sales,711,706,1,4
+stock_receipts,180,179,0,1
+expenses,73,71,1,1

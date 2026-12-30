@@ -1,0 +1,12 @@
+Indicator,Calculation,Unit,Reporting period,Source fields
+Invoice count,Count of valid recorded sales,Invoices,Jan-Jun and Jan-Jul 2026,"sales.sale_id, sales.sale_date"
+Revenue,Sum of quantity multiplied by unit price,N$,Jan-Jun and Jan-Jul 2026; monthly and category breakdowns,"sales.quantity, sales.unit_price, sales.sale_date, products.category"
+Direct costs,Sum of quantity sold multiplied by product unit cost,N$,Jan-Jun and Jan-Jul 2026,"sales.quantity, sales.product_id, products.product_id, products.unit_cost"
+Operating expenses,Sum of recorded expense amounts,N$,Jan-Jun and Jan-Jul 2026,"expenses.amount, expenses.expense_date"
+Gross profit,Revenue less direct costs,N$,"Monthly, Jan-Jul 2026","sales.quantity, sales.unit_price, products.unit_cost"
+Operating profit,Revenue less direct costs and operating expenses,N$,Jan-Jun and Jan-Jul 2026; monthly,"sales.quantity, sales.unit_price, products.unit_cost, expenses.amount"
+Outstanding balance,Revenue less payments received; grouped by invoice month,N$,Jan-Jun and Jan-Jul 2026,"sales.quantity, sales.unit_price, sales.amount_paid, sales.sale_date"
+Operating margin,"Operating profit divided by revenue, multiplied by 100; not applicable if revenue is zero",%,Jan-Jun and Jan-Jul 2026; monthly,"sales.quantity, sales.unit_price, products.unit_cost, expenses.amount"
+Top product by revenue,Product with the highest total sales revenue,Product name and N$,Jan-Jul 2026,"products.product_id, products.product_name, sales.quantity, sales.unit_price"
+Recorded closing stock,Units received less units sold; assumes zero opening stock,Units,"Closing position, July 2026","stock_receipts.quantity, stock_receipts.receipt_date, sales.quantity, sales.sale_date"
+Products at or below reorder level,Count of products with closing stock at or below reorder level; includes negative balances,Products,"Closing position, July 2026","stock_receipts.quantity, sales.quantity, products.reorder_level"
